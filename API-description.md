@@ -60,7 +60,9 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+:pencil2: The Lost and Found Web API provides a RESTful interface for storing and managing lost-item and found-item reports in a community (e.g., a university campus). It exposes addressable resources for items and claims, allowing authenticated users to create reports (lost/found), browse and search listings, and submit a claim for an item they believe is theirs. The API also supports an approval workflow where administrators can review claims and mark items as returned or keep them available.
+
+This API is intended to be one component in a larger Lost & Found system. Around it could exist a human-facing web/mobile client for posting and browsing items, an admin moderation UI for reviewing claims, and an auxiliary microservice for notifications (email/SMS) or automatic matching between lost and found reports. The API’s responsibility is to act as the authoritative data store and workflow interface for lost items, found items, and claims—while other components handle presentation, messaging, and optional automation.
 
 ---
 
