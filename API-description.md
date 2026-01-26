@@ -325,12 +325,21 @@ A typical client using this API is an **admin dashboard** for staff at a hotel o
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil: # Use of AI Tools
+
+AI tools were used during the planning and documentation phase of this project to support understanding and organization of ideas.
+
+ChatGPT was used to:
+- Help structure the project plan and wiki sections
+- Assist in designing the database schema and relationships to avoid future reworks and refining the system design.
+- Review and refine explanations written by the students
+
+All design decisions, project ideas, and technical choices were made by the students.  
+The AI tool was used only as a support tool for brainstorming, learning, and improving documentation quality, not for automatic code generation or completing the project independently.
 
 ---
 
 
-# Resources allocation
 # Resources allocation
 
 | **Task** | **Student** | **Estimated time** |
