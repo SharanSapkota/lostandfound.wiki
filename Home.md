@@ -2,7 +2,8 @@
 |:--------------------------------------: |:----                      
 |**Lost And Found** |     |                       
 |Ram Sharan Sapkota|          |                 
-|Sujith Srinivasan|          |                
+|Sujith Srinivasan|          |       
+|Mikko Kalliainen |        |
                             
 | **Evaluation mode** | API + Client + Auxiliary Service |
 |---|---|

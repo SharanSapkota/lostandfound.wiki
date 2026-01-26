@@ -333,12 +333,12 @@ The AI tool was used only as a support tool for brainstorming, learning, and imp
 |:------:|:----------:|:------------------:|
 | Project setup (repos + wiki + Django env + CI basics) | Ram Sharan Sapkota | 8h |
 | Database design + ER diagram (DBML) + model planning | Sujith Srinivasan | 10h |
-| Django REST Framework setup + project structure | Ram Sharan Sapkota | 12h |
+| Django REST Framework setup + project structure | Ram Sharan Sapkota and Mikko Kalliainen | 12h |
 | User authentication (register/login, JWT/session, permissions, roles) | Ram Sharan Sapkota | 18h |
-| Item Reports API (Lost/Found CRUD, filtering/search, validation) | Sujith Srinivasan | 22h |
+| Item Reports API (Lost/Found CRUD, filtering/search, validation) | Sujith Srinivasan and Mikko Kalliainen | 22h |
 | Claims API (submit claim, prevent duplicates, claim status flow) | Sujith Srinivasan | 18h |
-| Admin workflow (approve/reject claims, update item status, audit info) | Ram Sharan Sapkota | 16h |
+| Admin workflow (approve/reject claims, update item status, audit info) | Ram Sharan Sapkota and Mikko Kalliainen | 16h |
 | Attachments/images support (upload, storage, linking to reports) | Sujith Srinivasan | 14h |
 | Auxiliary service (auto-archive after 30 days: scheduled job + logs) | Sujith Srinivasan | 16h |
-| Client UI (basic pages + API integration + admin views) | Ram Sharan Sapkota | 20h |
-| Testing (unit + API tests) + documentation + final report polishing | Both | 24h |
+| Client UI (basic pages + API integration + admin views) | Ram Sharan Sapkota and Mikko Kalliainen | 20h |
+|documentation + final report polishing | Both | 24h |
