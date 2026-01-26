@@ -64,7 +64,7 @@ A really short version of an overview for the RESTful Web API could be:
 
 The main goal of the API is to act as a backend service that centralizes all lost and found data, and provides a consistent interface for different clients and services to interact with that data. The API supports operations such as creating reports, browsing items, searching/filtering, submitting claims, and managing approval workflows. Authentication is required for actions such as posting reports and claiming items, while read-only access to public listings may be available depending on system rules.
 
-This API could exist as one part of a larger Lost & Found ecosystem, where other components handle tasks outside the scope of the core API. For example, a web or mobile client could provide a user-friendly interface for students and staff to post and browse reports, while an auxiliary microservice could send notifications when a claim is submitted or when an administrator makes a decision. Additional imaginary components could include a camera-based kiosk, an analytics dashboard, or integrations with email/SMS systems. The Lost and Found Web API focuses on being the authoritative data store and workflow engine for the lost and found process.
+This API could exist as one part of a larger Lost & Found ecosystem, where other components handle tasks outside the scope of the core API. For example, a web or mobile client could provide a user-friendly interface for students and staff to post and browse reports, while an auxiliary microservice could archive old reports which is not claimed for 30 days. Additionally, it could be used to generate weekly reports mentioning weekly lost and found reports.
 
 ---
 
