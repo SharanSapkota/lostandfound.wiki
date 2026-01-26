@@ -235,16 +235,9 @@ The service uses the API to:
  **Summary:**  
 - The **Web Client** is used directly by humans to create reports and submit claims.  
 - The **Archival/Cleanup Service** runs automatically to maintain data quality over time.
-API Uses (Client and Service)
-
-This section describes example components that would use the **Lost & Found Web API**, including one human-facing client and one machine-to-machine auxiliary service.
 
 ---
 
-## Client: Lost & Found Web Application (Human-facing)
-
-The **Lost & Found Web Application** is the main interface for students/staff to interact with the system.  
-It provides a simple UI that lets users report items, search listings, and claim belongings.
 
 ### Functionality Provided
 Users can:
@@ -263,12 +256,6 @@ The client communicates with the API to:
 - **Display status updates** when an admin approves or rejects a claim
 
 ---
-
-### How it Uses the Web API
-The service uses the API to:
-- Detect newly created claims or status updates (via polling or scheduled checks)
-- Retrieve the relevant user + item details
-- Optionally store a notification log for debugging and monitoring
 
 ---
 
