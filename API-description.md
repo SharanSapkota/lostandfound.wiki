@@ -60,9 +60,11 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: The Lost and Found Web API provides a RESTful interface for storing and managing lost-item and found-item reports in a community (e.g., a university campus). It exposes addressable resources for items and claims, allowing authenticated users to create reports (lost/found), browse and search listings, and submit a claim for an item they believe is theirs. The API also supports an approval workflow where administrators can review claims and mark items as returned or keep them available.
+:pencil2: The Lost and Found Web API provides functionality for publishing and managing lost-item and found-item reports within an organization (like university of) or community. The API exposes a structured way to store and retrieve information about reported items, including item descriptions, locations, timestamps, categories, images, and current status. Users can submit claims for items that they believe belong to them, and administrators can review and approve or reject these claims to prevent fraudulent ownership requests.
 
-This API is intended to be one component in a larger Lost & Found system. Around it could exist a human-facing web/mobile client for posting and browsing items, an admin moderation UI for reviewing claims, and an auxiliary microservice for notifications (email/SMS) or automatic matching between lost and found reports. The API’s responsibility is to act as the authoritative data store and workflow interface for lost items, found items, and claims—while other components handle presentation, messaging, and optional automation.
+The main goal of the API is to act as a backend service that centralizes all lost and found data, and provides a consistent interface for different clients and services to interact with that data. The API supports operations such as creating reports, browsing items, searching/filtering, submitting claims, and managing approval workflows. Authentication is required for actions such as posting reports and claiming items, while read-only access to public listings may be available depending on system rules.
+
+This API could exist as one part of a larger Lost & Found ecosystem, where other components handle tasks outside the scope of the core API. For example, a web or mobile client could provide a user-friendly interface for students and staff to post and browse reports, while an auxiliary microservice could send notifications when a claim is submitted or when an administrator makes a decision. Additional imaginary components could include a camera-based kiosk, an analytics dashboard, or integrations with email/SMS systems. The Lost and Found Web API focuses on being the authoritative data store and workflow engine for the lost and found process.
 
 ---
 
@@ -91,97 +93,79 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: Main Concepts
+:pencil2: # Main Concepts
 
-This API focuses on managing reports of missing and discovered property, and validating ownership through a claim and approval workflow.
+This API focuses on managing reports of missing and discovered property, and validating ownership through a claim-and-approval workflow.
 
-Concepts
-User
+---
 
-A registered person in the system. Users can create lost/found reports and submit claims. A user also has a role (regular user or administrator).
+## User
+A registered person in the system. Users can create lost/found reports and submit claims. A user also has a role (**regular user** or **administrator**).
 
-Item Report
+---
 
-A report describing an item that is either Lost or Found. It contains item details (title, description, category), context (time and location), optional images, and a status (open, under review, resolved/returned).
+## Item Report
+A report describing an item that is either **Lost** or **Found**.  
+It contains:
+- item details (**title, description, category**)
+- context (**time and location**)
+- optional images
+- status (**open, under review, resolved/returned**)
 
-Claim
+---
 
-A request created by a user to claim ownership of a reported item. Claims contain supporting information (proof description / identifying features) and have a decision status (pending, approved, rejected).
+## Claim
+A request created by a user to claim ownership of a reported item.  
+A claim contains supporting information (proof description / identifying features) and has a decision status:
+- **pending**
+- **approved**
+- **rejected**
 
-Admin Review (Moderation Decision)
+---
 
-A review action performed by an administrator on a claim. It records who reviewed it, when, and whether it was approved or rejected (optionally with a reason).
+## 🛡️ Admin Review (Moderation Decision)
+A review action performed by an administrator on a claim.  
+It records:
+- who reviewed the claim
+- when it was reviewed
+- the decision (**approve / reject**) and an optional reason
 
-Category
+---
 
+## Category
 A classification for item reports (e.g., electronics, keys, clothing). Categories help users browse and filter reports.
 
-Location
+---
 
-A place associated with an item report (where the item was lost or found). It can be structured (building/room) or stored as free text.
+## Location
+A place associated with an item report (where the item was lost or found).  
+It can be stored as structured data (building/room) or as free text.
 
-Attachment (Image/Media)
+---
 
-Optional images or other media linked to an item report to help identify the item. Attachments store file references and metadata.
+## Attachment (Image/Media)
+Optional media linked to an item report to help identify the item. Attachments store file references and metadata.
 
-Relations Among Concepts
+---
 
-The system contains 0 or more Users.
+# Relations Among Concepts
 
-A User can create 0 or more Item Reports.
+- The system contains **0 or more Users**.
+- A **User** can create **0 or more Item Reports**.
+- Each **Item Report** is created by **exactly 1 User** (the reporter).
+- Each **Item Report** is either **Lost** or **Found**.
+- Each **Item Report** belongs to **exactly 1 Category**, and each **Category** can have **0 or more Item Reports**.
+- Each **Item Report** can have **0 or 1 Location**, and a **Location** can be referenced by **0 or more Item Reports**.
+- An **Item Report** can have **0 or more Attachments**, and each **Attachment** belongs to **exactly 1 Item Report**.
+- A **User** can submit **0 or more Claims**.
+- Each **Claim** is submitted by **exactly 1 User** and targets **exactly 1 Item Report**.
+- An **Item Report** can have **0 or more Claims**, but typically only **one claim can be approved**.
+- Each **Claim** can have **0 or 1 Admin Review** (pending claims have no review yet).
+- Each **Admin Review** is performed by **exactly 1 Administrator (User)** and refers to **exactly 1 Claim**.
+- When a **Claim** is approved, the related **Item Report** may be marked as **resolved/returned**.
 
-Each Item Report is created by exactly 1 User (the reporter).
+![Lost and Found ER Diagram](uploads/db.png)
 
-Each Item Report is of exactly one type: Lost or Found.
-
-Each Item Report belongs to exactly 1 Category, and each Category may have 0 or more Item Reports.
-
-Each Item Report is associated with 0 or 1 Location, and a Location can be referenced by 0 or more Item Reports.
-
-An Item Report can have 0 or more Attachments, and each Attachment belongs to exactly 1 Item Report.
-
-A User can submit 0 or more Claims.
-
-Each Claim is submitted by exactly 1 User and targets exactly 1 Item Report.
-
-An Item Report can have 0 or more Claims, but typically only one claim can be approved.
-
-Each Claim can have 0 or 1 Admin Review (pending claims have no review yet).
-
-Each Admin Review is performed by exactly 1 Administrator (User) and refers to exactly 1 Claim.
-
-When a Claim is approved, the related Item Report may be marked as resolved/returned.
-
-classDiagram
-  class User {
-    role: user|admin
-  }
-
-  class ItemReport {
-    type: lost|found
-    status: open|review|resolved
-  }
-
-  class Claim {
-    status: pending|approved|rejected
-  }
-
-  class AdminReview {
-    decision: approve|reject
-  }
-
-  class Category
-  class Location
-  class Attachment
-
-  User "1" --> "0..*" ItemReport : creates
-  Category "1" --> "0..*" ItemReport : classifies
-  Location "0..1" --> "0..*" ItemReport : referencedBy
-  ItemReport "1" --> "0..*" Attachment : has
-  User "1" --> "0..*" Claim : submits
-  Claim "0..*" --> "1" ItemReport : targets
-  Claim "1" --> "0..1" AdminReview : reviewedBy
-  User "1 (admin)" --> "0..*" AdminReview : performs
 
 
 ---
