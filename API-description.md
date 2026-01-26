@@ -91,7 +91,98 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+:pencil2: Main Concepts
+
+This API focuses on managing reports of missing and discovered property, and validating ownership through a claim and approval workflow.
+
+Concepts
+User
+
+A registered person in the system. Users can create lost/found reports and submit claims. A user also has a role (regular user or administrator).
+
+Item Report
+
+A report describing an item that is either Lost or Found. It contains item details (title, description, category), context (time and location), optional images, and a status (open, under review, resolved/returned).
+
+Claim
+
+A request created by a user to claim ownership of a reported item. Claims contain supporting information (proof description / identifying features) and have a decision status (pending, approved, rejected).
+
+Admin Review (Moderation Decision)
+
+A review action performed by an administrator on a claim. It records who reviewed it, when, and whether it was approved or rejected (optionally with a reason).
+
+Category
+
+A classification for item reports (e.g., electronics, keys, clothing). Categories help users browse and filter reports.
+
+Location
+
+A place associated with an item report (where the item was lost or found). It can be structured (building/room) or stored as free text.
+
+Attachment (Image/Media)
+
+Optional images or other media linked to an item report to help identify the item. Attachments store file references and metadata.
+
+Relations Among Concepts
+
+The system contains 0 or more Users.
+
+A User can create 0 or more Item Reports.
+
+Each Item Report is created by exactly 1 User (the reporter).
+
+Each Item Report is of exactly one type: Lost or Found.
+
+Each Item Report belongs to exactly 1 Category, and each Category may have 0 or more Item Reports.
+
+Each Item Report is associated with 0 or 1 Location, and a Location can be referenced by 0 or more Item Reports.
+
+An Item Report can have 0 or more Attachments, and each Attachment belongs to exactly 1 Item Report.
+
+A User can submit 0 or more Claims.
+
+Each Claim is submitted by exactly 1 User and targets exactly 1 Item Report.
+
+An Item Report can have 0 or more Claims, but typically only one claim can be approved.
+
+Each Claim can have 0 or 1 Admin Review (pending claims have no review yet).
+
+Each Admin Review is performed by exactly 1 Administrator (User) and refers to exactly 1 Claim.
+
+When a Claim is approved, the related Item Report may be marked as resolved/returned.
+
+classDiagram
+  class User {
+    role: user|admin
+  }
+
+  class ItemReport {
+    type: lost|found
+    status: open|review|resolved
+  }
+
+  class Claim {
+    status: pending|approved|rejected
+  }
+
+  class AdminReview {
+    decision: approve|reject
+  }
+
+  class Category
+  class Location
+  class Attachment
+
+  User "1" --> "0..*" ItemReport : creates
+  Category "1" --> "0..*" ItemReport : classifies
+  Location "0..1" --> "0..*" ItemReport : referencedBy
+  ItemReport "1" --> "0..*" Attachment : has
+  User "1" --> "0..*" Claim : submits
+  Claim "0..*" --> "1" ItemReport : targets
+  Claim "1" --> "0..1" AdminReview : reviewedBy
+  User "1 (admin)" --> "0..*" AdminReview : performs
+
 
 ---
 
