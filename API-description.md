@@ -297,7 +297,27 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: *Write your text here*
+:pencil2: *# 🔎 Related Work
+
+## Example API: Deliverback Lost & Found API
+Documentation link:  
+https://deliverback.com/developers/docs/  
+
+Deliverback provides a Lost & Found API aimed at businesses (e.g., hotels, airports) to manage lost property. The API supports storing item reports with descriptions and photos, organizing items, tracking the item lifecycle, and supporting item recovery workflows. It also includes authentication using an API key and exposes structured endpoints for item management.  
+
+## Functionality Provided
+The Deliverback API can be used to:
+- Register lost/found items with details and images
+- Categorize and search items
+- Track item status through a recovery process
+- Support return workflows (e.g., handling item requests and updates)
+
+## API Classification
+This API can be classified as a **CRUD-style REST API**, because it is resource-based and uses standard HTTP operations to manage data entities such as lost items. Clients interact with the system by performing create/read/update actions on these resources instead of calling RPC-style functions.
+
+## Example Client Using This API
+A typical client using this API is an **admin dashboard** for staff at a hotel or organization. The dashboard retrieves item reports from the API to display lost/found listings, and staff members can update item status when items are returned or resolved. This allows the organization to manage the full lost-and-found process through API calls while providing a user-friendly interface for employees.
+
 
 ---
 
