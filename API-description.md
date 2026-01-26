@@ -184,7 +184,96 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: # API Uses (Client and Service)
+
+This section describes example components that would use the **Lost & Found Web API**, including one human-facing client and one machine-to-machine auxiliary service.
+
+---
+
+## Client: Lost & Found Web Application (Human-facing)
+
+The **Lost & Found Web Application** is the main user interface for students/staff to interact with the system.  
+It allows people to report lost and found items and manage the claiming process.
+
+### Functionality Provided
+Users can:
+- Register / log in to the system
+- Create **Lost Item** and **Found Item** reports
+- Browse and search available item listings
+- Submit a **Claim** for an item they believe belongs to them
+- View the status of their claims (pending / approved / rejected)
+
+### How it Uses the Web API
+The client communicates with the API to:
+- **Authenticate users** (registration and login)
+- **Create and view item reports**
+- **Search and filter items** using API queries
+- **Submit claim requests** linked to a specific report
+- **Display claim decisions** made by an administrator
+
+---
+
+## Service: Automatic Archival / Cleanup Service (Machine-to-machine)
+
+The **Automatic Archival / Cleanup Service** is an auxiliary microservice that runs in the background without a UI.  
+Its goal is to keep the system clean by automatically managing old reports that have been open for too long.
+
+### Functionality Provided
+The service performs scheduled maintenance such as:
+- Checking item reports that have been **open for more than 30 days**
+- Automatically marking old reports as **archived** or **expired**
+- Optionally removing or hiding old reports from the default listing
+
+### How it Uses the Web API
+The service uses the API to:
+- Periodically fetch reports and filter them based on creation date and status
+- Update old reports by changing their status to **archived/expired**
+- Ensure that outdated reports do not remain active forever
+
+---
+
+ **Summary:**  
+- The **Web Client** is used directly by humans to create reports and submit claims.  
+- The **Archival/Cleanup Service** runs automatically to maintain data quality over time.
+API Uses (Client and Service)
+
+This section describes example components that would use the **Lost & Found Web API**, including one human-facing client and one machine-to-machine auxiliary service.
+
+---
+
+## Client: Lost & Found Web Application (Human-facing)
+
+The **Lost & Found Web Application** is the main interface for students/staff to interact with the system.  
+It provides a simple UI that lets users report items, search listings, and claim belongings.
+
+### Functionality Provided
+Users can:
+- Register / log in to the system
+- Create **Lost Item** and **Found Item** reports
+- Browse and search for items (by keyword, category, or location)
+- Submit a **Claim** for an item they believe is theirs
+- Track the status of their reports and claims (pending / approved / rejected)
+
+### How it Uses the Web API
+The client communicates with the API to:
+- **Authenticate users** (register + login)
+- **Create item reports** (lost/found)
+- **Fetch lists of reports** for browsing and searching
+- **Submit claim requests** linked to an item report
+- **Display status updates** when an admin approves or rejects a claim
+
+---
+
+### How it Uses the Web API
+The service uses the API to:
+- Detect newly created claims or status updates (via polling or scheduled checks)
+- Retrieve the relevant user + item details
+- Optionally store a notification log for debugging and monitoring
+
+---
+
+ **Summary:**  
+- The **Web Client** is built for humans to create reports and submit claims.  
 
 
 
