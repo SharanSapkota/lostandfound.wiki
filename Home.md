@@ -4,7 +4,8 @@
 |Ram Sharan Sapkota|          |                 
 |Sujith Srinivasan|          |                
                             
-|Evaluation mode |       |
-|API repo|   https://github.com/SharanSapkota/lostandfound.git            |
-|Client Repo|    https://github.com/SharanSapkota/lostandfound-client.git        |
-|Auxiliary service repo| https://github.com/SharanSapkota/lostandfound-Auxiliary.git|                
+| **Evaluation mode** | API + Client + Auxiliary Service |
+|---|---|
+| **API repo** | https://github.com/SharanSapkota/lostandfound.git |
+| **Client repo** | https://github.com/SharanSapkota/lostandfound-client.git |
+| **Auxiliary service repo** | https://github.com/SharanSapkota/lostandfound-Auxiliary.git |
