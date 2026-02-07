@@ -79,12 +79,73 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 :pencil2: *The table can have the following structure*
 
+### User Table
+
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+|id|Integer|>0|Primary identifier of the user|Primary Key, Auto increment|—|
+|email|String|Must be unique|User email address used for login|Unique, Indexed|—|
+|firstName|String|Not null|User first name|Required|—|
+|lastName|String|Not null|User last name|Required|—|
+|password_hash|String|Not null|Hashed password stored in database|Required|—|
+|phone|String|Optional|User phone number|Nullable|—|
+|is_active|Boolean|True or False|Indicates if the account is active|Default = True|—|
+|role|String|user/admin|Role of the user in the system|Default = user|—|
+|created_at|DateTime|—|Timestamp when record was created|Default value|—|
+|updated_at|DateTime|—|Timestamp when record was last updated|Auto updated|—|
+
+---
+
+### FoundItem Table
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|Integer|>0|Primary identifier of the item|Primary Key|—|
+|title|String|Not null|Short name of the found item|Required|—|
+|description|String|Optional|Additional information about the item|Nullable|—|
+|category|String|Optional|Category of the item|Nullable|—|
+|location_found|String|Optional|Location where the item was found|Nullable|—|
+|date_found|DateTime|Optional|Date when item was found|Nullable|—|
+|image_url|String|Optional|URL or path to item image|Nullable|—|
+|status|String|Predefined values|Current status of the item|Default = available|—|
+|reported_by|Integer|Must exist in users.id|User who reported the item|Foreign Key|users.id|
+|created_at|DateTime|—|Timestamp when record was created|Default value|—|
+|updated_at|DateTime|—|Timestamp when record was last updated|Auto updated|—|
+
+---
+
+### ClaimRequest Table
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|Integer|>0|Primary identifier of the claim|Primary Key|—|
+|item_id|Integer|Must exist in found_items.id|Item being claimed|Foreign Key|found_items.id|
+|claimant_id|Integer|Must exist in users.id|User making the claim|Foreign Key|users.id|
+|proof_details|String|Not null|Text proof of ownership|Required|—|
+|proof_image_url|String|Optional|Image proof of ownership|Nullable|—|
+|status|String|Predefined values|Current claim status|Default = pending|—|
+|admin_id|Integer|Must exist in users.id|Admin reviewing the claim|Foreign Key|users.id|
+|admin_note|String|Optional|Notes from admin|Nullable|—|
+|pickup_code|String|Optional|Code used to verify pickup|Nullable|—|
+|approved_at|DateTime|Optional|Timestamp of approval|Nullable|—|
+|created_at|DateTime|—|Timestamp when record was created|Default value|—|
+|updated_at|DateTime|—|Timestamp when record was last updated|Auto updated|—|
+
+---
+
+### PickupLog Table
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|Integer|>0|Primary identifier of the pickup record|Primary Key|—|
+|claim_request_id|Integer|Must exist in claim_requests.id|Associated claim request|Foreign Key|claim_requests.id|
+|item_id|Integer|Must exist in found_items.id|Item being picked up|Foreign Key|found_items.id|
+|claimant_id|Integer|Must exist in users.id|User who picked up the item|Foreign Key|users.id|
+|verified_by_admin_id|Integer|Must exist in users.id|Admin verifying the pickup|Foreign Key|users.id|
+|counter_number|String|Optional|Pickup counter number|Nullable|—|
+|pickup_code|String|Optional|Verification code used at pickup|Nullable|—|
+|picked_up_at|DateTime|Not null|Time when item was collected|Required|—|
+|remarks|String|Optional|Additional notes|Nullable|—|
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
