@@ -147,6 +147,107 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |picked_up_at|DateTime|Not null|Time when item was collected|Required|—|
 |remarks|String|Optional|Additional notes|Nullable|—|
 
+# Database Relationships
+
+## Tables
+- users
+- found_items
+- claim_requests
+- pickup_logs
+
+---
+
+## Relationships
+
+### 1. users → found_items
+- **Relationship:** One-to-Many  
+- **Foreign Key:** `found_items.reported_by` → `users.id`  
+- **Meaning:**  
+  A user can report multiple found items, but each found item is reported by one user.
+
+---
+
+### 2. found_items → claim_requests
+- **Relationship:** One-to-Many  
+- **Foreign Key:** `claim_requests.item_id` → `found_items.id`  
+- **Meaning:**  
+  A found item can have multiple claim requests, but each claim request is for one item.
+
+---
+
+### 3. users → claim_requests (Claimant)
+- **Relationship:** One-to-Many  
+- **Foreign Key:** `claim_requests.claimant_id` → `users.id`  
+- **Meaning:**  
+  A user can submit multiple claim requests, but each claim request belongs to one claimant.
+
+---
+
+### 4. users → claim_requests (Admin Verification)
+- **Relationship:** One-to-Many  
+- **Foreign Key:** `claim_requests.admin_id` → `users.id`  
+- **Meaning:**  
+  An admin (user) can review multiple claim requests.
+
+---
+
+### 5. claim_requests → pickup_logs
+- **Relationship:** One-to-One
+- **Foreign Key:** `pickup_logs.claim_request_id` → `claim_requests.id`  
+- **Meaning:**  
+  A claim request can result in a pickup log entry when the item is collected.
+
+---
+
+### 6. found_items → pickup_logs
+- **Relationship:** One-to-One  
+- **Foreign Key:** `pickup_logs.item_id` → `found_items.id`  
+- **Meaning:**  
+  A found item may appear in pickup logs when collected.
+
+---
+
+### 7. users → pickup_logs (Claimant)
+- **Relationship:** One-to-Many  
+- **Foreign Key:** `pickup_logs.claimant_id` → `users.id`  
+- **Meaning:**  
+  A user can pick up multiple items.
+
+---
+
+### 8. users → pickup_logs (Admin Verification)
+- **Relationship:** One-to-Many  
+- **Foreign Key:** `pickup_logs.verified_by_admin_id` → `users.id`  
+- **Meaning:**  
+  An admin (user) can verify multiple pickups.
+
+---
+
+## Entity Relationship Summary
+
+- A **User** can:
+  - Report many found items
+  - Submit many claim requests
+  - Verify claim requests (admin role)
+  - Pick up items
+  - Verify pickups (admin role)
+
+- A **Found Item**:
+  - Belongs to one reporting user
+  - Can have many claim requests
+
+- A **Claim Request**:
+  - Belongs to one item
+  - Belongs to one claimant
+  - May be reviewed by one admin
+  - May generate a pickup log
+
+- A **Pickup Log**:
+  - References one claim request
+  - References one claimant
+  - Verified by one admin
+
+
 ![Lost and Found ER Diagram](uploads/db.png)
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
