@@ -139,7 +139,6 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |id|Integer|>0|Primary identifier of the pickup record|Primary Key|—|
 |claim_request_id|Integer|Must exist in claim_requests.id|Associated claim request|Foreign Key|claim_requests.id|
-|item_id|Integer|Must exist in found_items.id|Item being picked up|Foreign Key|found_items.id|
 |claimant_id|Integer|Must exist in users.id|User who picked up the item|Foreign Key|users.id|
 |verified_by_admin_id|Integer|Must exist in users.id|Admin verifying the pickup|Foreign Key|users.id|
 |counter_number|String|Optional|Pickup counter number|Nullable|—|
