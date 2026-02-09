@@ -140,12 +140,6 @@ A classification for item reports (e.g., electronics, keys, clothing). Categorie
 ## Location
 A place associated with an item report (where the item was lost or found).  
 It can be stored as structured data (building/room) or as free text.
-
----
-
-## Attachment (Image/Media)
-Optional media linked to an item report to help identify the item. Attachments store file references and metadata.
-
 ---
 
 # Relations Among Concepts
