@@ -146,7 +146,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |pickup_code|String|Optional|Verification code used at pickup|Nullable|—|
 |picked_up_at|DateTime|Not null|Time when item was collected|Required|—|
 |remarks|String|Optional|Additional notes|Nullable|—|
-
+![Lost and Found ER Diagram](uploads/db.png)
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
 ---
@@ -194,10 +194,10 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ---
 
 # Resources allocation 
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|                               **Task**                              |                **Student**               | **Estimated time** |
+| :-----------------------------------------------------------------: | :--------------------------------------: | :----------------: |
+| Requirements review (identify entities, relationships, constraints) |            Ram Sharan Sapkota            |         3h         |
+|          Draft ER diagram (tables, relations, cardinality)          |            Ram Sharan Sapkota and Mikko Kalliainen            |         4h         |
+|                  DBML or schema definition writing                  |            Ram Sharan Sapkota            |         2h         |
+|     Model field planning (data types, indexes, validation rules)    | Ram Sharan Sapkota, Mikko Kalliainen and Sujith Srinivasan |         3h         |
+|                Review, corrections, and final version               |            Ram Sharan Sapkota and Sujith Srinivasan         |         2h         |

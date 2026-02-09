@@ -164,7 +164,7 @@ Optional media linked to an item report to help identify the item. Attachments s
 - Each **Admin Review** is performed by **exactly 1 Administrator (User)** and refers to **exactly 1 Claim**.
 - When a **Claim** is approved, the related **Item Report** may be marked as **resolved/returned**.
 
-![Lost and Found ER Diagram](uploads/db.png)
+<!-- ![Lost and Found ER Diagram](uploads/db.png) -->
 
 
 
