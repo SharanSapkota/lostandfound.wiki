@@ -54,10 +54,16 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+| Resource name | Resource url | Resource description | Supported Methods | Implemented |
+|:---:|:---:|:---:|:---:|:---:|
+| UserList | `/api/v1/users/` | Register and list users | GET, POST | X |
+| UserItem | `/api/v1/users/{user_id}/` | Get, update or delete a user | GET, PUT, DELETE | X |
+| FoundItemList | `/api/v1/items/` | List all found items or report a new one | GET, POST | X |
+| FoundItemItem | `/api/v1/items/{item_id}/` | Get, update or delete a found item | GET, PUT, DELETE | X |
+| ClaimList | `/api/v1/items/{item_id}/claims/` | List or submit claims for an item | GET, POST | X |
+| ClaimItem | `/api/v1/claims/{claim_id}/` | Get, update or resolve a claim | GET, PUT, DELETE | X |
+| PickupLogList | `/api/v1/pickups/` | List all pickup logs | GET, POST | X |
+| PickupLogItem | `/api/v1/pickups/{log_id}/` | Get a specific pickup log | GET | X |
 
 ---
 
@@ -134,6 +140,13 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
+*Since the API is not yet implemented, no functional tests have been run. Once the implementation is complete, we plan to test the following scenarios:
+
+- Valid and invalid request bodies (missing fields, wrong types).
+- Accessing protected routes without a token.
+- Requesting resources that do not exist (expecting 404).
+- Submitting duplicate claims (expecting 409).
+- Admin-only actions performed by regular users (expecting 403).*
 ---
 
 ## REST conformance
@@ -151,7 +164,20 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: ***Addressability**
+Every resource has a unique, stable URL. Found items are always at `/api/v1/items/{item_id}`, claims at `/api/v1/claims/{claim_id}`, and pickup logs at `/api/v1/pickups/{log_id}`. There is no ambiguity about how to reach a resource.
+
+**Uniform Interface**
+HTTP methods are used as intended:
+- `GET /api/v1/items/` — retrieves the list of all found items.
+- `POST /api/v1/items/` — creates a new found item.
+- `PUT /api/v1/claims/{claim_id}/` — updates a claim (e.g. admin approves it).
+- `DELETE /api/v1/items/{item_id}/` — removes a found item.
+
+Error responses are consistent — 400 for bad input, 401 for unauthenticated, 403 for unauthorized, 404 for not found, 422 for validation failure.
+
+**Statelessness**
+The server stores no session state. Every request must include the JWT token in the `Authorization` header. The server reads the token, validates it, and processes the request — nothing is remembered between calls.*
 
 ---
 
@@ -180,7 +206,22 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: *All URL parameters in our API use integer converters since our primary keys are integers in PostgreSQL.
+
+**Parameters and their converters:**
+
+- `{user_id}` — integer converter. Directly maps to `users.id` in the database.
+- `{item_id}` — integer converter. Directly maps to `found_items.id`.
+- `{claim_id}` — integer converter. Directly maps to `claim_requests.id`.
+- `{log_id}` — integer converter. Directly maps to `pickup_logs.id`.
+
+**Why integer converters?**
+
+It offloads basic type validation to the routing layer. If someone hits `/api/v1/items/abc`, the route rejects it with a 404 before the request even reaches the controller. This keeps the controller and service layer clean.
+
+**Trade-offs:**
+
+The downside is that integer IDs expose information — a user can guess that `/items/3` exists if `/items/2` does. UUIDs would solve this but would require custom converters and make URLs less readable. For a university lost and found platform, this is an acceptable trade-off since the data is not sensitive enough to warrant UUID-based obfuscation.*
 
 ---
 
@@ -197,7 +238,31 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: ## Schema Validation
+
+Pydantic is used for request/response validation across all resources. Each schema is split into `Create`, `Update`, and `Response` variants to avoid over-posting and to keep response shapes explicit.
+
+Key decisions per model:
+
+**User**
+- `email` uses `EmailStr` — rejects malformed addresses at the schema level before hitting the DB.
+- `password` is write-only; excluded from all response schemas to prevent leaking hashes.
+- `role` defaults to `"user"` and is not settable by the user — only assignable internally or by admin.
+
+**FoundItem**
+- `title` is required and has a `min_length=3` constraint — prevents empty or trivially short entries.
+- `status` uses `Literal["available", "claimed", "returned"]` — ensures only valid transitions are accepted in update requests.
+- `image_url` is `Optional[str]` — items can be reported without a photo.
+
+**ClaimRequest**
+- `proof_details` is required with `min_length=10` — forces the claimant to provide a meaningful description, not just a single word.
+- `status` on update is restricted to `Literal["approved", "rejected", "cancelled"]` — pending is only set on creation, never manually.
+- `admin_note` and `pickup_code` are optional and only populated during admin review.
+
+**PickupLog**
+- `picked_up_at` is required and typed as `datetime` — no pickup log without a timestamp.
+- `verified_by_admin_id` is optional to allow self-service pickup flows in the future.
+- `claim_request_id` is required and enforced as unique at both schema and DB level — one log per claim, no duplicates.
 
 ---
 
@@ -214,7 +279,25 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: Server-side caching is not implemented in the current version. Below is the reasoning per GET endpoint:
+
+**GET /api/v1/items/**
+Not cached. The list of found items changes frequently as new items are reported and statuses update. Serving stale data here would be misleading to users actively searching for their belongings.
+
+**GET /api/v1/items/{item_id}/**
+Not cached. A single item's status can change at any point (e.g. `available` → `claimed` → `returned`). Caching this risks showing an item as available after it has already been claimed.
+
+**GET /api/v1/items/{item_id}/claims/**
+Not cached. Claim lists are admin-facing and reflect live submission activity. Admins need accurate, real-time data when reviewing pending claims.
+
+**GET /api/v1/claims/{claim_id}/**
+Not cached. Claim status is highly volatile — it transitions through `pending → approved/rejected` during active admin review sessions.
+
+**GET /api/v1/pickups/**
+Pickup logs are never edited after they are created — once an item is picked up, that record is final. This makes them safe to cache, because the data won't change unexpectedly. In a future version, we could store the response for 60 seconds and only refresh it when a new pickup log is added.
+
+**GET /api/v1/pickups/{log_id}/**
+Pickup logs are never edited after they are created — once an item is picked up, that record is final. This makes them safe to cache, because the data won't change unexpectedly. In a future version, we could store the response for 60 seconds and only refresh it when a new pickup log is added.
 
 ---
 
@@ -231,7 +314,20 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: 
+**Per resource:**
+
+- **GET /api/v1/items/** — Public. Anyone can browse found items without logging in.
+- **POST /api/v1/items/** — Requires login. Only authenticated users can report a found item.
+- **PUT, DELETE /api/v1/items/{item_id}/** — Requires login + ownership or admin role.
+- **POST /api/v1/items/{item_id}/claims/** — Requires login. Only authenticated users can submit a claim.
+- **PUT /api/v1/claims/{claim_id}/** — Requires admin role. Only admins can approve or reject claims.
+- **GET, POST /api/v1/pickups/** — Requires admin role. Pickup logging is an admin-only action.
+- **GET /api/v1/users/{user_id}/** — Requires login. Users can only view their own profile; admins can view any.
+
+**Token distribution plan:**
+
+Tokens are issued automatically on successful login (`POST /api/v1/auth/login`). No manual API key distribution is needed. Tokens expire after 24 hours, after which the user must log in again. In a future version, refresh tokens could be added to avoid forcing frequent re-logins.
 
 ---
 
@@ -241,14 +337,19 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
+ChatGpt
+
+- Writing and structuring this documentation
 ---
 
 # Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-
+| Task | Student | Estimated time |
+|:---:|:---:|:---:|
+| Database schema & migrations | Ram Sharan Sapkota | 5h |
+| API implementation (users, items) | Ram Sharan Sapkota | 10h |
+| API implementation (claims, pickups) | Mikko Kalliainen | 10h |
+| Authentication & authorization | Mikko Kalliainen | 6h |
+| Testing suite | Sujith Srinivasan | 8h |
+| Documentation & README | Sujith Srinivasan | 4h |
+| Deployment & environment setup | All | 3h |
 
