@@ -346,10 +346,8 @@ ChatGpt
 | Task | Student | Estimated time |
 |:---:|:---:|:---:|
 | Database schema & migrations | Ram Sharan Sapkota | 5h |
-| API implementation (users, items) | Ram Sharan Sapkota and Sujith Srinivasan | 10h |
-| API implementation (claims, pickups) | Ram Sharan Sapkota and Mikko Kalliainen | 10h |
+| API implementation (claims, pickups) | Ram Sharan Sapkota and Mikko Kalliainen | 15h |
 | Authentication & authorization | Ram Sharan Sapkota and Mikko Kalliainen | 6h |
 | Testing suite | Ram Sharan Sapkota and Sujith Srinivasan | 8h |
 | Documentation & README | Ram Sharan Sapkota and Sujith Srinivasan | 4h |
-| Deployment & environment setup | All | 3h |
 
