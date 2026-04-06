@@ -68,7 +68,7 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+:pencil2: <em>https://lostandfound-hgc5.onrender.com/docs</em>
 
 
 ---
@@ -97,6 +97,8 @@ You must provide an architecture diagram of the system ready for production depl
 
 :pencil2: *Add your diagram here*
 
+![Architecture diagram](./architecture.png)
+
 ---
 
 ### Tools description
@@ -116,6 +118,76 @@ List all components you are using and a description of the role and functionalit
 ---
 
 :pencil2: *Add your text here*
+
+## Python 3.13
+**Role:** Core programming language for the entire backend application.
+**Functionality:** Runs the application logic, handles request/response processing, and manages all dependencies.
+**Why necessary:** The entire codebase is written in Python. FastAPI and Pydantic are Python-native frameworks.
+**Alternatives:** Node.js, Go, Java Spring Boot.
+
+---
+
+## FastAPI
+**Role:** Web framework and application layer.
+**Functionality:** Handles HTTP routing, request validation, dependency injection, and automatic OpenAPI documentation generation at `/docs`.
+**Why necessary:** FastAPI is built for async Python APIs. It integrates natively with Pydantic for validation and generates the OpenAPI spec automatically.
+**Alternatives:** Flask, Django REST Framework, Litestar.
+
+---
+
+## Pydantic
+**Role:** Data validation and serialization.
+**Functionality:** Validates incoming request bodies and serializes outgoing responses using Python type hints. All request/response schemas are defined as Pydantic models.
+**Why necessary:** FastAPI depends on Pydantic for schema validation. It ensures data integrity at the API boundary.
+**Alternatives:** Marshmallow, attrs, dataclasses.
+
+---
+
+## Gunicorn
+**Role:** WSGI/ASGI process manager and application server.
+**Functionality:** Manages multiple worker processes, handles process lifecycle, restarts crashed workers, and binds the application to a network port.
+**Why necessary:** A production application needs a proper process manager. Uvicorn alone is a single-process server not suitable for production. Gunicorn adds multi-worker support and stability.
+**Alternatives:** uWSGI, Hypercorn, Daphne.
+
+---
+
+## Uvicorn
+**Role:** ASGI worker.
+**Functionality:** Runs inside each Gunicorn worker and handles the actual async request processing. Enables FastAPI's async capabilities.
+**Why necessary:** FastAPI is an ASGI framework and requires an ASGI-compatible server. Uvicorn is the standard ASGI implementation for FastAPI.
+**Alternatives:** Daphne, Hypercorn.
+
+---
+
+## Docker
+**Role:** Containerization and environment isolation.
+**Functionality:** Packages the application and all its dependencies into a portable container image. Ensures the application runs identically across development and production environments.
+**Why necessary:** Eliminates environment inconsistencies and simplifies deployment to Render. Render deploys directly from the Dockerfile.
+**Alternatives:** Podman, virtual machines.
+
+---
+
+## Render
+**Role:** Cloud hosting platform and deployment environment.
+**Functionality:** Hosts the Docker container, provides a public HTTPS URL, manages TLS certificates, handles process monitoring, auto-restarts on failure, and acts as a reverse proxy forwarding requests to Gunicorn.
+**Why necessary:** Provides cloud deployment with minimal configuration. Handles infrastructure concerns (TLS, reverse proxy, process management) that would otherwise require manual setup with Nginx and Supervisor.
+**Alternatives:** Railway, Fly.io, DigitalOcean App Platform, AWS ECS.
+
+---
+
+## Supabase
+**Role:** External managed PostgreSQL database.
+**Functionality:** Hosts the PostgreSQL database for persistent storage of users, found items, claim requests, and pickup logs. Provides a connection string that FastAPI connects to over TLS.
+**Why necessary:** The application requires a relational database. Supabase provides a free managed PostgreSQL instance with no infrastructure management required.
+**Alternatives:** Render PostgreSQL, PlanetScale, Neon, self-hosted PostgreSQL.
+
+---
+
+## JWT (JSON Web Tokens)
+**Role:** Authentication mechanism.
+**Functionality:** Issued to users upon login and validated on every protected endpoint. Encodes the user ID and role, allowing the API to authorize requests without database lookups on every call.
+**Why necessary:** Stateless authentication is required for a REST API. JWT allows the server to verify identity without storing session state.
+**Alternatives:** Session-based auth, OAuth2, API keys.
 
 ---
 
@@ -159,12 +231,24 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
+During this deliverable, Claude (Anthropic) was used to assist with the following tasks:
+
+- Generating the architecture diagram description and component layout
+- Reviewing the OpenAPI specification for inconsistencies with the Pydantic schemas
+- Reviewing the Dockerfile for production best practices
+
 ---
 
-# Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+# Resource Allocation
+
+| Task | Student | Estimated Time |
+|---|---|---|
+| OpenAPI documentation writing | Ram Sharan Sapkota | 4h |
+| OpenAPI validation and fixes | Sujith Srinivasan | 2h |
+| Dockerfile and Docker configuration | Ram Sharan Sapkota and Mikko Kalliainen | 2h |
+| Render deployment setup | Ram Sharan Sapkota | 3h |
+| Supabase database setup and connection | Sujith Srinivasan | 2h |
+| Architecture diagram | Ram Sharan Sapkota and Mikko Kalliainen | 1h |
+| Report writing (tools description, justifications) | Ram Sharan Sapkota | 2h |
+| Report writing (deployment, architecture section) | Sujith Srinivasan | 2h |
+| Final review and submission | Ram Sharan sapkota | 1h |
