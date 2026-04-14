@@ -250,5 +250,5 @@ During this deliverable, Claude (Anthropic) was used to assist with the followin
 | Supabase database setup and connection | Sujith Srinivasan | 2h |
 | Architecture diagram | Ram Sharan Sapkota and Mikko Kalliainen | 1h |
 | Report writing (tools description, justifications) | Ram Sharan Sapkota | 2h |
-| Report writing (deployment, architecture section) | Sujith Srinivasan | 2h |
-| Final review and submission | Ram Sharan sapkota | 1h |
+| Report writing (deployment, architecture section) | Ram Sharan Sapkota and Sujith Srinivasan | 2h |
+| Final review and submission | Ram Sharan sapkota | 2h |
