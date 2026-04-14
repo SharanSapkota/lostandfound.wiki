@@ -97,7 +97,7 @@ You must provide an architecture diagram of the system ready for production depl
 
 :pencil2: *Add your diagram here*
 
-![Architecture diagram](./architecture.png)
+![Architecture diagram](./uploads/architecture.png)
 
 ---
 
